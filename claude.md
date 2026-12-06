@@ -259,3 +259,12 @@ HARD RULE: refactor to the principle FIRST, then change behavior.
 - Honorable: Law of Demeter · fail fast / illegal states unrepresentable · optimize for deletion · Unix do-one-thing + compose.
 
 - Treat as constraints. Violate slogans when judgment says so.
+
+### 6. Research the Existing Interface First
+
+**Before proposing a manual edit or fork, confirm no stock command or setting already does it.**
+
+- When asked to change a system's behavior, FIRST check the existing CLI surface and docs: run `<tool> --help`, the `commands` listing, or read the authoritative README/config docs. Then act.
+- Only if no stock command or setting covers the request do you propose a config-file edit, script, or plugin fork.
+- If the user gives a fallback ("if not available, just turn it off"), apply the simplest documented fallback immediately rather than reverse-engineering source to force the preferred behavior.
+- Never build a one-off (fork, patch, script) for something a documented option already handles.

@@ -20,13 +20,15 @@ plus `gh pr create`, not Gerrit.
 - **Close what you satisfy.** Once a merged change satisfies an issue, close that issue with a comment citing the merge and, when the repo publishes releases from merges, the release that shipped it. Never leave a satisfied issue open, and never close an issue the change does not actually satisfy.
 - **Delete merged branches.** Remove the PR's head branch from the remote as part of merging: `gh api -X DELETE repos/<owner>/<repo>/git/refs/heads/<branch>` (works without a local clone; `git push origin --delete <branch>` from a clone is equivalent). Delete merged branches only; leave an unmerged branch someone else is working on alone.
 - **Semantic commit message**, summary under 50 chars, body wrapped at 72, and a `fixes: <issue URL>` line (3-space indent) when an issue exists:
-  ```
+
+  ```text
   feat: one-click self-extracting installer
 
   Body paragraph, wrapped at 72 chars.
 
      fixes: https://github.com/YOURUSERNAME/easyman/issues/3
   ```
+
 - **Two to three independent reviews before submitting.** Always run a refute pass and a deep review, plus an independent adjudicator that decides the course of action is sane, simple, and issue-free (see Reviews). This is mandatory, not optional.
 
 ## Preflight
@@ -54,16 +56,18 @@ Use the native alert syntax for callouts, never plain `> NOTE:` text:
 
 Formatting rules (always):
 
-- Every content line inside an alert starts with `> ` (including the
+- Every content line inside an alert starts with `>` and a space (including the
   `[!TAG]` header line).
 - Any new sentence or paragraph that stays inside the SAME alert is
   preceded by a lone `>` line, e.g.:
+
   ```markdown
   > [!CAUTION]
   > First paragraph text.
   >
   > Second paragraph text, still in the same alert.
   ```
+
 - No trailing `>` line after the last content line of an alert.
 - Separate alerts and following prose with a blank line.
 - No emdashes anywhere in docs.
